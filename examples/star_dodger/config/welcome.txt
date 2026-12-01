@@ -1,0 +1,1 @@
+Dodge the meteors! Edit config/settings.json in PGE to customize speed & lives!

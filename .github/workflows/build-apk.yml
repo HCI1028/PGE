@@ -1,0 +1,93 @@
+name: Build PGE Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      archs:
+        description: "Target ABIs (comma-separated: arm64-v8a or arm64-v8a,armeabi-v7a)"
+        required: false
+        default: "arm64-v8a"
+      requirements:
+        description: "python-for-android pre-bundled recipes"
+        required: false
+        default: "python3,pygame,numpy,pillow,openssl,certifi"
+
+jobs:
+  test-python-tooling:
+    name: Run Python Core & Packager Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate and pack example game
+        run: |
+          python tools/pge_pack.py validate examples/star_dodger
+          python tools/pge_pack.py pack examples/star_dodger -o star_dodger.zip
+          python tools/pge_pack.py validate star_dodger.zip
+
+  build-android-apk:
+    name: Build Full Android APK (p4a SDL2 + Kotlin UI)
+    needs: test-python-tooling
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Linux build dependencies for python-for-android
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            autoconf automake libtool pkg-config cmake ninja-build \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 \
+            libffi-dev libssl-dev patch unzip zip git ccache
+
+      - name: Setup Android SDK & NDK r25b
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-34 build-tools;34.0.0 ndk;25.1.8937393"
+
+      - name: Install python-for-android & Cython
+        run: |
+          python -m pip install --upgrade pip
+          pip install "cython<3.1" python-for-android
+
+      - name: Build SDL2 + CPython + Pygame + NumPy + Pillow runtime via p4a
+        env:
+          ANDROIDSDK: ${{ env.ANDROID_HOME }}
+          ANDROIDNDK: ${{ env.ANDROID_HOME }}/ndk/25.1.8937393
+          ANDROIDAPI: "34"
+          NDKAPI: "24"
+          PGE_ARCHS: ${{ github.event.inputs.archs || 'arm64-v8a' }}
+          PGE_REQUIREMENTS: ${{ github.event.inputs.requirements || 'python3,pygame,numpy,pillow,openssl,certifi' }}
+        run: bash runtime/build_runtime.sh
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Assemble Hybrid Kotlin + p4a Debug APK
+        working-directory: android
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload PGE Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PGE-Android-Debug-APK
+          path: android/app/build/outputs/apk/debug/*.apk

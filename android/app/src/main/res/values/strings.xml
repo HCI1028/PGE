@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PGE — Pygame 模擬器</string>
+    <string name="app_subtitle">Android SDL2 + Python 遊戲載入器</string>
+    <string name="import_zip">匯入 .zip 遊戲</string>
+    <string name="empty_title">尚未匯入任何 Pygame 遊戲</string>
+    <string name="empty_instructions">點擊右下角「匯入 .zip 遊戲」載入已打包的專案。\n\n專案根目錄設定檔規範：\n1. main.txt（必填）：主程式相對路徑，例如 src/game.py\n2. packages.txt（選填）：需要的額外 Python 套件\n3. editable.txt（選填）：允許玩家修改的檔案路徑</string>
+    <string name="btn_play">開始遊玩</string>
+    <string name="btn_install_packages">安裝套件</string>
+    <string name="btn_edit_files">修改檔案</string>
+    <string name="editable_file_selector">選擇可修改檔案（依 editable.txt）</string>
+    <string name="editor_hint">檔案內容...</string>
+    <string name="btn_save">儲存修改</string>
+    <string name="btn_restore_original">還原原始檔</string>
+</resources>

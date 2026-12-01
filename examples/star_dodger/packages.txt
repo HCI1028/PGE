@@ -1,0 +1,4 @@
+# 本範例遊戲所需的套件
+# pygame 與 numpy 已預先編譯內建於 Android APK
+# 如需其他純 Python 套件（例如 pyyaml），直接新增一行即可於手機端自動下載安裝
+pygame

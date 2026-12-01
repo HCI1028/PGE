@@ -1,0 +1,10 @@
+{
+  "title": "Star Dodger",
+  "ship_speed": 420,
+  "meteor_base_speed": 210,
+  "spawn_interval_sec": 0.65,
+  "max_lives": 3,
+  "ship_color": [56, 189, 248],
+  "meteor_color": [248, 113, 113],
+  "bg_color": [12, 18, 34]
+}

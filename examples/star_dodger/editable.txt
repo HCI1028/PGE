@@ -1,0 +1,4 @@
+# 允許玩家在手機 App 中直接編輯的檔案（相對於專案根目錄）
+# 玩家可以調整難度、船速、生命數、顏色與歡迎標語，且隨時可一鍵還原預設值
+config/settings.json
+config/welcome.txt

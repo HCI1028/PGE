@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/p4a-runtime/build/
+android/p4a-runtime/src/main/jniLibs/
+android/p4a-runtime/src/main/assets/
+android/p4a-runtime/src/main/java/org/
+
+# OS
+.DS_Store
+Thumbs.db

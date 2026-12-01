@@ -1,0 +1,3 @@
+-keep class org.libsdl.app.** { *; }
+-keep class org.kivy.android.** { *; }
+-keep class org.renpy.android.** { *; }
